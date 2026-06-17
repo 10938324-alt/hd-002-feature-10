@@ -5,6 +5,7 @@ import { getRankingScore } from '../utils/skillMetrics';
 const emptyFilters = {
   category: '全部',
   area: '全部',
+  status: '全部',
 };
 
 export function useSkillMarket() {
@@ -23,11 +24,20 @@ export function useSkillMarket() {
     { deep: true }
   );
 
+  watch(filters, () => {
+    if (filteredSkills.value.length) {
+      selectedSkillId.value = filteredSkills.value[0].id;
+    } else {
+      selectedSkillId.value = '';
+    }
+  });
+
   const filteredSkills = computed(() => {
     return skills.value.filter((skill) => {
       const matchesCategory = filters.value.category === '全部' || skill.category === filters.value.category;
       const matchesArea = filters.value.area === '全部' || skill.area === filters.value.area;
-      return matchesCategory && matchesArea;
+      const matchesStatus = filters.value.status === '全部' || skill.status === filters.value.status;
+      return matchesCategory && matchesArea && matchesStatus;
     });
   });
 

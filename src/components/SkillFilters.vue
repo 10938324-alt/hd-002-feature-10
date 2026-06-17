@@ -1,5 +1,5 @@
 <script setup>
-import { areas, skillCategories } from '../data/options';
+import { areas, skillCategories, statusOptions } from '../data/options';
 
 defineProps({
   filters: {
@@ -33,6 +33,13 @@ function updateFilter(filters, emit, key, value) {
       <select id="area-filter" :value="filters.area" @change="updateFilter(filters, $emit, 'area', $event.target.value)">
         <option>全部</option>
         <option v-for="area in areas" :key="area">{{ area }}</option>
+      </select>
+    </div>
+    <div>
+      <label for="status-filter">交换状态</label>
+      <select id="status-filter" :value="filters.status" @change="updateFilter(filters, $emit, 'status', $event.target.value)">
+        <option>全部</option>
+        <option v-for="option in statusOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
       </select>
     </div>
     <button class="secondary-button" type="button" @click="$emit('reset')">清空筛选</button>
